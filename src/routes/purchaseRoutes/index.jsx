@@ -24,5 +24,5 @@ export const draftViewRoute = (username) =>
   `${host}/purchase-and-store/api/draftview/${username}`;
 export const forwardIndentFileRoute = (indentID) =>
   `${host}/purchase-and-store/api/indentFile/forward/${indentID}`;
-export const archiveIndentRoute = (role, id) =>
-  `${host}/purchase-and-store/api/archieve_indent/4322/?role=${role}&file_id=${id}`;
+export const archiveIndentRoute = (id) =>
+  `${host}/purchase-and-store/api/archieve_indent/${id}/?file_id=${id}`;

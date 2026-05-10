@@ -271,7 +271,7 @@ function EmployeeViewFileIndent() {
     try {
       setLoading(true);
       const token = localStorage.getItem("authToken");
-      await axios.get(archiveIndentRoute(role, indentId), {
+      await axios.get(archiveIndentRoute(indentId), {
         headers: {
           Authorization: `Token ${token}`,
         },

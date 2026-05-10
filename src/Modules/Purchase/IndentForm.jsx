@@ -19,7 +19,6 @@ import {
   List,
   Alert,
 } from "@mantine/core";
-import { DateInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import {
   IconPlus,
@@ -32,7 +31,6 @@ import {
 import axios from "axios";
 import { useSelector } from "react-redux";
 import { createProposalRoute } from "../../routes/purchaseRoutes";
-import "@mantine/dates/styles.css";
 import { host } from "../../routes/globalRoutes";
 
 const ITEM_TYPES = ["Equipment", "Consumable", "Furniture", "Books"];
@@ -755,17 +753,45 @@ export default function IndentForm() {
 
                       <div className="form-row">
                         <div className="form-field">
-                          <DateInput
-                            label="Expected Delivery"
-                            value={item.expected_delivery}
-                            onChange={(value) =>
+                          <div
+                            style={{
+                              marginBottom: "8px",
+                              fontSize: "14px",
+                              fontWeight: "500",
+                            }}
+                          >
+                            Expected Delivery *
+                          </div>
+                          <input
+                            id={`expected-delivery-${index}`}
+                            aria-label="Expected Delivery"
+                            type="date"
+                            value={
+                              item.expected_delivery
+                                ? new Date(item.expected_delivery)
+                                    .toISOString()
+                                    .split("T")[0]
+                                : ""
+                            }
+                            onChange={(event) => {
                               form.setFieldValue(
                                 `items.${index}.expected_delivery`,
-                                value,
-                              )
-                            }
+                                event.currentTarget.value
+                                  ? new Date(event.currentTarget.value)
+                                  : null,
+                              );
+                            }}
+                            min={new Date().toISOString().split("T")[0]}
                             required
-                            minDate={new Date()}
+                            style={{
+                              width: "100%",
+                              padding: "8px 12px",
+                              border: "1px solid #ced4da",
+                              borderRadius: "4px",
+                              fontSize: "14px",
+                              fontFamily: "inherit",
+                              cursor: "pointer",
+                            }}
                           />
                         </div>
                         <div className="form-field">

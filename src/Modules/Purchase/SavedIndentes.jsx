@@ -13,8 +13,7 @@ function SavedIndentsTable() {
   const role = useSelector((state) => state.user.role);
   const username = useSelector((state) => state.user.roll_no);
   const [department, setDepartment] = useState("");
-  console.log(useSelector((state) => state.user));
-  // console.log(useSelector((state) => state.user));
+
   const fetchIndents = async () => {
     try {
       const token = localStorage.getItem("authToken"); // Assuming token is stored in localStorage after login
@@ -59,10 +58,11 @@ function SavedIndentsTable() {
       );
       fetchIndents();
     } catch (err) {
-      console.error(
-        "Error removing indent:",
-        err.response?.data || err.message,
-      );
+      const serverError =
+        err?.response?.data?.error ||
+        err?.response?.data?.message ||
+        "Failed to delete indent.";
+      setError(serverError);
     }
   };
 
@@ -319,13 +319,19 @@ function SavedIndentsTable() {
                   >
                     View
                   </Button>
-                  <Button
-                    variant="outline"
-                    color="red"
-                    onClick={() => remove_indent(booking.id)}
-                  >
-                    Delete
-                  </Button>
+                  {booking.can_delete ? (
+                    <Button
+                      variant="outline"
+                      color="red"
+                      onClick={() => remove_indent(booking.id)}
+                    >
+                      Delete
+                    </Button>
+                  ) : (
+                    <Text size="sm" c="dimmed">
+                      Filed
+                    </Text>
+                  )}
                 </td>
               </tr>
             ))
